@@ -8,10 +8,10 @@ Component allows C++ application to run scripts in various different languages. 
 #User manual
 Follow the link below to view the user manual page. The user manual page contains all vital information required to compile and use the ScriptEmbedder component without delving into implementation details.
 
-[User maunual]
+[User maunual](https://github.com/PerttuP/ScriptEmbedder/wiki/User-manual)
 
 #Developer documentation
 
 Follow the link below to view the developer documentation wiki page. The developer documentation describes component architecture and implementation details useful for further development and maintenance.
 
-[Developer documentation] 
+[Developer documentation] (https://github.com/PerttuP/ScriptEmbedder/wiki/Developer-documentation)
