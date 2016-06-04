@@ -82,3 +82,8 @@ else {
    // Normal application code here...
 }
 ```
+
+###Other
+After instantiation the ScriptEmbedder may be interacted with through the ScriptEmbedder interface. See doxygen documentation or the [header file](https://github.com/PerttuP/ScriptEmbedder/tree/master/ScriptEmbedder/include/scriptembedder.hh) for details.
+
+Using ScriptEmbedder may require application specific plugins as interpreters. At the moment the user must provide interpreter plugin implementation. Generic plugin-generators will be added at later time. See [developer documentation](https://github.com/PerttuP/ScriptEmbedder/wiki/Developer-documentation) for information on how to create ad-hoc plugins yourself.
