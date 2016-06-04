@@ -1,0 +1,2 @@
+#Implementing interpreter plugins manually
+This page provides information on how to create application specific interpreter plugins manually. Creating plugins manually may be necessary if no plugin generator exists or it cannot produce desired kind of plugin.
