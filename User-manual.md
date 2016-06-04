@@ -58,6 +58,8 @@ All entries are added to the configuration object, that will be passed to the Sc
 
 Passing such configuration to ScriptEmbedder creates an instance of ScriptEmbedder. Note that despite valid configuration parameters, instantiation may still fail, e.g. for missing permission or non-loadable plugins. In these cases Builder returns an invalid ScriptEmbedder. ScriptEmbedder's validity can be checked calling its isValid method. In both successive and non-successive cases the ownership over the new ScriptEmbedder is passed to the user calling the Builder.
 
+After the instance is created, user may inject a user-defined logger to receive log messages and script run reports. Note that ownership over the logger is not passed to the ScriptEmbedder instance.
+
 Example code below illustrates setting configuration and instantiating ScriptEmbedder.
 ``` C++
 using namespace ScriptEmbedderNS;
@@ -67,13 +69,16 @@ conf.setScriptAPI( std::shared_ptr<ScriptAPI>(new MyApi()) );
 conf.addInterpreter( InterpreterEntry("Python", "lib/pythonplugin.so") );
 conf.addScript( ScriptEntry(0, "scripts/tinyScript.py", "Python", true, 0) );  // Read to RAM
 conf.addScript( ScriptEntry(1, "scripts/hugeScript.py", "Python", false, 0) ); // Don't read to RAM
+Logger* logger = new MyLogger();
 
 // Instantiate ScriptEmbedder
 ScriptEmbedder* embedder = ScriptEmbedderBuilder::createSerialEmbedder(conf);
 if (!embedder.isValid()){
+   std::cout << embedder.errorString() << std::endl;
    // Error handling here...
 }
 else {
+   embedder.setLogger(logger);
    // Normal application code here...
 }
 ```
