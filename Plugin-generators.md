@@ -1,0 +1,2 @@
+#Plugin generators
+This page will describe available interpreter plugin generators once they have been implemented. This page also describes how to create own plugin generators, if a desired kind of generator does not exist.
