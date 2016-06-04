@@ -1,3 +1,11 @@
 #Developer documentation
 
 This wiki page contains description of the ScriptEmbedder component architecture and implementation details. This document is directed to develpers maintaining and developing the component further, or creating script interpreter plugins or plugin generators.
+
+Follow links below to view documentation
+
+ScriptEmbedder implementation details
+Tests
+Example programs
+Implementing interpreter plugins manually
+Provided plugin generators and how to create more
