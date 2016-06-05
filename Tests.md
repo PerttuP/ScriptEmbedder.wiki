@@ -39,3 +39,25 @@ Unit test in the InterpreterLoaderTest project consist of following test cases:
 **interpreterLoaderSuccess:** This test case tests using the InterpreterLoader in a positive use case. Test case loads and unloads the IterpreterPluginStub plugin.
 
 **interpreterLoaderFailure:** This test case tests using the InterpreterLoader in negative use cases. It tries to load plugins in different erroneus cases, such as an invalid plugin path, a wrong kind of plugin and plugin for a wrong language. Test case is implemented as a data driven test. Test data is defined in the interpreterLoaderFailure_data function right below the test case.
+
+##SerialScriptEmbedderTest
+This test project implements unit tests for the SerialScriptEmbedder class defined in [serialscriptembedder.hh](https://github.com/PerttuP/ScriptEmbedder/blob/master/ScriptEmbedder/src/serialscriptembedder.hh) and implemented in [serialscriptembedder.cc](https://github.com/PerttuP/ScriptEmbedder/blob/master/ScriptEmbedder/src/serialscriptembedder.cc) in the ScriptEmbedder project. The SerialScriptEmbedder class is one implementation for the ScriptEmbedder interface. SerialScriptEmbedder does not create new threads, and executes scripts before returning from the execute-method. This class is not directly visible for the user.
+
+The test project consists of two subproject:
+
+**InterpreterTestPlugin:** This project implements an interpreter plugin and an interpreter stub used for testing purposes. This plugin is a stub implementation and cannot be used as an actual interpreter with ScriptEmbedder component.
+
+**SerialScriptEmbedderTest:** The actual test project containing test cases for the SerialScriptEmbedder class. Test cases are defined in the [tst_serialscriptembeddertest.cc](https://github.com/PerttuP/ScriptEmbedder/blob/master/Tests/SerialScriptEmbedderTest/SerialScriptEmbedderTest/tst_serialscriptembeddertest.cc) file. Tests consist of following test cases:
+
+
+**constructorTest:** Tests the SerialScriptEmbedder constructor in both successive and non-successive cases. Test case is implemented as a data driven test. Test data is defined in the constructorTest_data function right below the test case.
+
+**resetTest:** Tests the SerialScriptEmbedder reset method in both successive and non-successive cases. Test case is implemented as a data driven test. Test data is defined in the resetTest_data function right below the test case.
+
+**addScriptTest:** Tests adding scripts to current configuration using the SerialScriptEmbedder addScript method. Both positive and negative test cases are included. Test case is implemented as a data driven test. Test data is defined in the addScriptTest_data function right below the test case.
+
+**removeScriptTest:** Tests removing scripts from current configuration using the SerialScriptEmbedder removeScript method. Both positive and negative test cases are included.
+
+**addInterpreterTest:** Tests adding interpreters to current configuration using the SerialScriptEmbedder addInterpreter method. Both positive and negative test cases are included. Test case is implemented as a data driven test. Test data is defined in the addInterpreterTest_data function right below the test case.
+
+**runScriptTest:** Tests executing scripts using the SerialScriptEmbedder execute method. Both positive and negative test cases are included. Test case is implemented as a data driven test. Test data is defined in the runScriptTest_data function right below the test case.
