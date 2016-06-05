@@ -16,10 +16,26 @@ This test project implements unit tests for the Configuration, ScriptEntry and I
 
 **defaultConstructorTest:** Tests the Configuration class default constructor.
 
-**constructorAndIsValidTest:** Tests the parametrized Configuration constructor, and Configuration's isValid method. Implemented as a data driven test. Test data is defined in the constructorAndIsValidTest_data function right below. This test case requires some actual script files. Script files are located in the testfiles-directory.
+**constructorAndIsValidTest:** Tests the parametrized Configuration constructor, and Configuration's isValid method. Implemented as a data driven test. Test data is defined in the constructorAndIsValidTest_data function right below. This test case requires some actual script files. Script files are located in the testfiles-directory. These test files are all actually empty, since file contets do not matter in Configuration's validity checks.
 
 **apiSetterGetterTest:** Tests Configuration setter and getter methods for the API object.
 
 **interpreterTest:** Tests methods related to managing  interpreter settings. The tested methods are Configuration's addInterpreter-, removeInterpreter-, getInterpreter-, interpreters- and hasInterpreter-method.
 
 **scriptTest:** Tests methods related to managing script settings. The tested methods are Configuration's addScript-, removeScript-, getScript-, scripts- and hasScript-method.
+
+##InterpreterLoaderTests
+This test project implements unit tests for the InterpreterLoader class, defined in [interpreterloader.hh](https://github.com/PerttuP/ScriptEmbedder/blob/master/ScriptEmbedder/src/interpreterloader.hh) and implemented in [interpreterloader.cc](https://github.com/PerttuP/ScriptEmbedder/blob/master/ScriptEmbedder/src/interpreterloader.cc) in ScriptEmbedder project. The InterpreterLoader class is part of ScriptEmbedder's internal implementation, and not directly visible to the user. The test project actually consists of three subproject described below.
+
+**InterpreterLoaderTest:** This is the actual test project, containing test cases for the InterpreterLoader class. Test cases are located in the [tst_interpreterloadertests.cc](https://github.com/PerttuP/ScriptEmbedder/blob/master/Tests/InterpreterLoaderTest/InterpreterLoaderTest/tst_interpreterloadertest.cc) file.
+
+**InterpreterPluginStub:** This project implements an interpreter plugin that is used to test loading plugins. The plugin is a stub, and cannot be used as an interpreter for any language with the ScriptEmbedder component. It is sufficient for testing the InterpreterLoader though.
+
+**DifferentPlugin:** This project implements a plugin that is not a subtype of InterpreterPlugin interface. This plugin is used for testing InterpreterLoader with plugin of an invalid type.
+
+
+Unit test in the InterpreterLoaderTest project consist of following test cases:
+
+**interpreterLoaderSuccess:** This test case tests using the InterpreterLoader in a positive use case. Test case loads and unloads the IterpreterPluginStub plugin.
+
+**interpreterLoaderFailure:** This test case tests using the InterpreterLoader in negative use cases. It tries to load plugins in different erroneus cases, such as an invalid plugin path, a wrong kind of plugin and plugin for a wrong language. Test case is implemented as a data driven test. Test data is defined in the interpreterLoaderFailure_data function right below the test case.
