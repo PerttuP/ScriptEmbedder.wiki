@@ -52,6 +52,8 @@ The test project consists of two subproject:
 
 **constructorTest:** Tests the SerialScriptEmbedder constructor in both successive and non-successive cases. Test case is implemented as a data driven test. Test data is defined in the constructorTest_data function right below the test case.
 
+**destructorTest:** Makes sure that SerialScriptEmbedder destructor unloads used plugin. Test case is implemented as data driven test. It reuses test data from constructorTest.
+
 **resetTest:** Tests the SerialScriptEmbedder reset method in both successive and non-successive cases. Test case is implemented as a data driven test. Test data is defined in the resetTest_data function right below the test case.
 
 **addScriptTest:** Tests adding scripts to current configuration using the SerialScriptEmbedder addScript method. Both positive and negative test cases are included. Test case is implemented as a data driven test. Test data is defined in the addScriptTest_data function right below the test case.
