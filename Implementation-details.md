@@ -2,7 +2,6 @@
 
 This page provides information about internal implementation of the ScriptEmbedder component. This page is directed to developers maintaining or improving the component.
 
-##Internal structure
 The class diagram for the ScriptEmbedder component is shown below.
 ![](https://github.com/PerttuP/ScriptEmbedder/blob/master/ScriptEmbedder/doc/ScriptEmbedderClassDiagram.jpg)
 
